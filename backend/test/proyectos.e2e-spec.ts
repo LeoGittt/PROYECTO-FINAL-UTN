@@ -105,6 +105,21 @@ describe('Proyectos (e2e)', () => {
       expect(proyecto.titulo).toBe('Proyecto con espacios');
     });
 
+    it('recorta espacios del título al editar', async () => {
+      const proyecto = await crearProyecto(t.http(), empresa.token);
+
+      const editado = await t
+        .http()
+        .put(`/api/proyectos/${proyecto.idProyecto}`)
+        .set(conSesion(empresa.token))
+        .send(cuerpoProyecto({
+          titulo: '  Título editado  ',
+        }))
+        .expect(200);
+
+      expect(editado.body.titulo).toBe('Título editado');
+    });
+
     it('la edición reemplaza los datos, las tecnologías y las habilidades', async () => {
       const proyecto = await crearProyecto(t.http(), empresa.token, {
         tecnologias: [{ idTecnologia: react, obligatoria: true }],
