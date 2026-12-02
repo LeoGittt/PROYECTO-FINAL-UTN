@@ -158,10 +158,11 @@ git clone https://github.com/LeoGittt/PROYECTO-FINAL-UTN.git
 cd PROYECTO-FINAL-UTN
 ```
 
-Cada aplicación se instala y se corre por separado, en dos terminales distintas. No hace
-falta instalar PostgreSQL ni crear archivos `.env`: si no hay `DATABASE_URL`, la API usa
-PGlite (PostgreSQL embebido) y en el primer arranque carga el esquema, los datos de ejemplo
-y calcula las compatibilidades. Los datos quedan en `backend/.data/pglite`.
+Cada aplicación se instala y se corre por separado, en dos terminales distintas.
+
+No hace falta instalar PostgreSQL ni crear archivos `.env`: si no hay `DATABASE_URL`, la API usa PGlite (PostgreSQL embebido) y en el primer arranque carga el esquema, los datos de ejemplo y calcula las compatibilidades. 
+
+Los datos quedan en `backend/.data/pglite`.
 
 ```bash
 # Terminal 1: la API
