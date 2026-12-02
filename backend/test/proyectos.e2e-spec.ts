@@ -367,6 +367,7 @@ describe('Proyectos (e2e)', () => {
       expect(comodin.body.total).toBe(0);
       await t.http().get('/api/proyectos').query({ tecnologias: 'abc' }).set(conSesion(estudiante.token)).expect(400);
       await t.http().get('/api/proyectos').query({ q: '   ' }).set(conSesion(estudiante.token)).expect(400);
+      await t.http().get('/api/proyectos').query({ q: 'a'.repeat(101) }).set(conSesion(estudiante.token)).expect(400);
     });
   });
 });
