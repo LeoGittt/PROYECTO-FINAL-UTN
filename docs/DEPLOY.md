@@ -23,6 +23,16 @@ No hace falta cargar tablas a mano. En el primer arranque, con `DB_AUTO_INIT=tru
 
 ## 2. API en Render
 
+### Seguridad de las variables de entorno
+
+Las variables que contienen credenciales o secretos, como `DATABASE_URL`,
+`JWT_SECRET` y `SMTP_PASSWORD`, deben configurarse desde el panel de cada
+servicio de despliegue.
+
+No deben publicarse en GitHub ni incluirse en archivos versionados.
+Para el desarrollo local, usar los archivos `.env` correspondientes,
+que deben permanecer fuera del control de versiones.
+
 1. Crear una cuenta en Render y conectar el repositorio de GitHub.
 2. Elegir New, Blueprint y seleccionar el repositorio. Render lee `render.yaml` de la raíz y propone el servicio `utn-match-api` (región Virginia, plan gratuito, carpeta `backend`).
 3. Cuando lo pida, completar las dos variables que no tienen valor en el archivo:
