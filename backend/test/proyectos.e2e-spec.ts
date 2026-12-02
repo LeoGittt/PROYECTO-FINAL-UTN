@@ -97,6 +97,14 @@ describe('Proyectos (e2e)', () => {
       expect(proyecto).toMatchObject({ estado: 'publicado', publicador: { tipo: 'docente' } });
     });
 
+    it('recorta espacios al inicio y al final del título', async () => {
+      const proyecto = await crearProyecto(t.http(), empresa.token, {
+        titulo: '  Proyecto con espacios  ',
+      });
+
+      expect(proyecto.titulo).toBe('Proyecto con espacios');
+    });
+
     it('la edición reemplaza los datos, las tecnologías y las habilidades', async () => {
       const proyecto = await crearProyecto(t.http(), empresa.token, {
         tecnologias: [{ idTecnologia: react, obligatoria: true }],
