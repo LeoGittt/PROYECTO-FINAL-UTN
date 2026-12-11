@@ -3,7 +3,7 @@
 Una plataforma para que los estudiantes de la UTN consigan su primera experiencia laboral real.
 
 Proyecto Final, Tecnicatura Universitaria en Programación (UTN).
-Estado: MVP terminado y probado; falta el despliegue.
+Estado: MVP implementado, probado y desplegado.
 
 ## De qué se trata
 
@@ -252,6 +252,17 @@ Por eso la demo usa un conjunto de datos simulado pero realista, en `backend/dat
 y 48 pares estudiante-proyecto etiquetados como buen o mal match para medir el motor. Los
 resultados de esa medición dicen cómo se comporta el motor con estos datos, no con usuarios
 reales.
+
+## Aplicación publicada
+
+La aplicación se encuentra disponible en:
+
+https://proyecto-final-utn-liart.vercel.app/
+
+La arquitectura de despliegue utiliza:
+- Frontend: Vercel.
+- Backend: Render (NestJS).
+- Base de datos: Supabase (PostgreSQL).
 
 ## Hacia dónde vamos
 
